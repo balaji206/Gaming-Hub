@@ -1,7 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { MdMusicOff, MdMusicNote } from "react-icons/md";
-import { BsSunFill, BsMoonStarsFill } from "react-icons/bs";
-import audio from '../assets/2021-08-30_-_Boss_Time_-_www.FesliyanStudios.com.mp3'
+import React, { useState, useEffect } from 'react';
 
 const sentences = [
   "The quick brown fox jumps over the lazy dog.",
@@ -20,15 +17,8 @@ function TypingSpeed() {
   const [wpm, setWpm] = useState(null);
   const [accuracy, setAccuracy] = useState(null);
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const [darkMode, setDarkMode] = useState(true); // start in dark mode by default
-  const audioRef = useRef(null);
 
   useEffect(() => resetTest(), []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-  }, [darkMode]);
 
   useEffect(() => {
     let timer;
@@ -56,20 +46,6 @@ function TypingSpeed() {
   const startTest = () => {
     resetTest();
     setStarted(true);
-    if (audioRef.current && musicPlaying) {
-      audioRef.current.play().catch(() => {});
-    }
-  };
-
-  const toggleMusic = () => {
-    if (!audioRef.current) return;
-    if (musicPlaying) {
-      audioRef.current.pause();
-      setMusicPlaying(false);
-    } else {
-      audioRef.current.play().catch(() => {});
-      setMusicPlaying(true);
-    }
   };
 
   const endTest = () => {
@@ -78,9 +54,6 @@ function TypingSpeed() {
     if (!trimmedInput) {
       setWpm(0);
       setAccuracy(0);
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
       return;
     }
 
@@ -115,37 +88,8 @@ function TypingSpeed() {
   };
 
   return (
-    <div
-      className={`min-h-screen flex flex-col items-center justify-center p-6 transition-colors duration-500 
-      ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-gray-100 text-gray-900'}`}
-    >
-      <audio
-        ref={audioRef}
-        src={audio}
-        loop
-      />
-
-      {/* Top-right Controls (Dark mode + Music) */}
-      <div className="absolute top-4 right-4 flex gap-3 z-10">
-        <button
-          onClick={toggleMusic}
-          className={`text-white text-2xl p-2 rounded-full transition 
-          ${musicPlaying ? 'bg-yellow-500 hover:bg-yellow-600' : 'bg-gray-700 hover:bg-gray-600'}`}
-          title={musicPlaying ? 'Pause Music' : 'Play Music'}
-        >
-          {musicPlaying ? <MdMusicNote /> : <MdMusicOff />}
-        </button>
-
-        <button
-          onClick={() => setDarkMode(!darkMode)}
-          className="text-white text-2xl bg-gray-700 p-2 rounded-full hover:bg-gray-600 transition"
-          title="Toggle Dark Mode"
-        >
-          {darkMode ? <BsSunFill /> : <BsMoonStarsFill />}
-        </button>
-      </div>
-
-      {/* Start / Timer */}
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gray-900 text-gray-100 transition-colors duration-500">
+      
       {!started ? (
         <button
           onClick={startTest}
@@ -161,12 +105,9 @@ function TypingSpeed() {
         </div>
       )}
 
-      <h1 className="text-3xl font-bold mb-4 text-center">Typing Master</h1>
+      <h1 className="text-3xl font-bold mb-4 text-center">Gaming Hub : Typing Master</h1>
 
-      <div
-        className={`p-4 rounded mb-4 max-w-xl text-lg flex flex-wrap gap-2 text-center
-        ${darkMode ? 'bg-gray-800' : 'bg-gray-200'}`}
-      >
+      <div className="p-4 rounded mb-4 max-w-xl text-lg flex flex-wrap gap-2 text-center bg-gray-800">
         {words.map((word, i) => (
           <span
             key={i}
@@ -177,10 +118,7 @@ function TypingSpeed() {
         ))}
       </div>
 
-      <div
-        className={`output w-full max-w-xl mb-4 border rounded p-3
-        ${darkMode ? 'border-gray-700 bg-gray-800' : 'border-gray-300 bg-white'}`}
-      >
+      <div className="output w-full max-w-xl mb-4 border rounded p-3 border-gray-700 bg-gray-800">
         {renderInputHighlight()}
       </div>
 
@@ -189,10 +127,7 @@ function TypingSpeed() {
         rows="4"
         value={userInput}
         onChange={handleInput}
-        className={`typing-area w-full max-w-xl border p-3 rounded outline-none
-        ${darkMode
-          ? 'bg-gray-800 border-gray-700 text-gray-100 placeholder-gray-400'
-          : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500'}`}
+        className="typing-area w-full max-w-xl border border-gray-700 p-3 rounded outline-none bg-gray-800 text-gray-100 placeholder-gray-400"
         placeholder="Start typing here..."
       />
 
