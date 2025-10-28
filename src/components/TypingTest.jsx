@@ -67,7 +67,7 @@ function TypingSpeed() {
     const accuracyCalc = length ? Math.round((matchCount / length) * 100) : 0;
     setWpm(wpmCalc);
     setAccuracy(accuracyCalc);
-  };
+  }
 
   const handleInput = (e) => {
     const v = e.target.value;
